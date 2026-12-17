@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Books Ashish Bhattarai is currently reading and has read recently.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://asheeshb12.github.io/reads.html">
+    <title>Reads — Ashish Bhattarai</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-pres page-reads">
+    <!-- Atmospheric Cloud Hero Banner covering ~1/4 of page with both clouds and floor visible -->
+    <header class="site-hero-header">
+        <div class="hero-top-bar">
+            <div class="container hero-nav-inner">
+                <a href="index.html" class="hero-site-name">Ashish Bhattarai</a>
+                <nav class="hero-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="presentations.html">Presentation &amp; Involvements</a></li>
+                        <li><a href="cv.html">CV</a></li>
+                        <li><a href="reads.html" class="active">Reads</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="container hero-banner-content">
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="reads-tabs" role="tablist">
+                <a href="#currently-reading" class="reads-tab" id="tab-current">Currently Reading</a>
+                <a href="#recent-reads" class="reads-tab" id="tab-recent">Recent Reads</a>
+            </div>
+
+            <section id="currently-reading" class="reads-panel">
+                <h2>Currently Reading</h2>
+                <p class="reads-series">Thomas Sowell &mdash; <em>Cultures</em> trilogy</p>
+                <ol class="reads-list reads-chain" id="chain">
+                    <li><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/race-and-culture.jpg" alt="Cover of Race and Culture: A World View by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Race and Culture: A World View</span> <span class="book-author">Thomas Sowell</span></span><span class="chain-arrow" aria-hidden="true">&darr;</span></button></li>
+                    <li hidden><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/migrations-and-cultures.jpg" alt="Cover of Migrations and Cultures: A World View by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Migrations and Cultures: A World View</span> <span class="book-author">Thomas Sowell</span></span><span class="chain-arrow" aria-hidden="true">&darr;</span></button></li>
+                    <li hidden><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/conquests-and-cultures.jpg" alt="Cover of Conquests and Cultures: An International History by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Conquests and Cultures: An International History</span> <span class="book-author">Thomas Sowell</span></span></button></li>
+                </ol>
+            </section>
+
+            <section id="recent-reads" class="reads-panel">
+                <h2>Recent Reads</h2>
+                <ul class="reads-list">
+                    <li class="plain"><img class="book-cover" src="Images/books/poor-economics.jpg" alt="Cover of Poor Economics" loading="lazy"><span class="chain-text"><span class="book-title">Poor Economics</span> <span class="book-author">Abhijit V. Banerjee &amp; Esther Duflo</span></span></li>
+                    <li class="plain"><img class="book-cover" src="Images/books/white-mans-burden.jpg" alt="Cover of The White Man's Burden" loading="lazy"><span class="chain-text"><span class="book-title">The White Man&rsquo;s Burden</span> <span class="book-author">William Easterly</span></span></li>
+                    <li class="plain"><img class="book-cover" src="Images/books/capitalism-and-freedom.jpg" alt="Cover of Capitalism and Freedom" loading="lazy"><span class="chain-text"><span class="book-title">Capitalism and Freedom</span> <span class="book-author">Milton Friedman</span></span></li>
+                    <li class="plain"><img class="book-cover" src="Images/books/people-power-and-profits.jpg" alt="Cover of People, Power, and Profits" loading="lazy"><span class="chain-text"><span class="book-title">People, Power, and Profits</span> <span class="book-author">Joseph E. Stiglitz</span></span></li>
+                    <li class="plain"><img class="book-cover" src="Images/books/why-nations-fail.jpg" alt="Cover of Why Nations Fail" loading="lazy"><span class="chain-text"><span class="book-title">Why Nations Fail</span> <span class="book-author">Daron Acemoglu &amp; James A. Robinson</span></span></li>
+                    <li class="plain"><img class="book-cover" src="Images/books/demystifying-chinese-economy.jpg" alt="Cover of Demystifying the Chinese Economy" loading="lazy"><span class="chain-text"><span class="book-title">Demystifying the Chinese Economy</span> <span class="book-author">Justin Yifu Lin</span></span></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <script>
+    (function(){
+      function show(){
+        var h=location.hash==='#recent-reads'?'recent-reads':'currently-reading';
+        document.getElementById('currently-reading').hidden=h!=='currently-reading';
+        document.getElementById('recent-reads').hidden=h!=='recent-reads';
+        document.getElementById('tab-current').classList.toggle('active',h==='currently-reading');
+        document.getElementById('tab-recent').classList.toggle('active',h==='recent-reads');
+      }
+      window.addEventListener('hashchange',show);show();
+      var items=document.querySelectorAll('#chain li');
+      items.forEach(function(li,i){
+        li.querySelector('button').addEventListener('click',function(){
+          if(items[i+1]){items[i+1].hidden=false;li.classList.add('opened');}
+        });
+      });
+    })();
+    </script>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Ashish Bhattarai &bull; Department of Earth and Atmospheric Sciences, University of Houston<br>
+            Image: <a href="https://www.vecteezy.com/-/46674178-ethereal-clouds-drift-through-the-expansive-sky" target="_blank" rel="noopener">stocksbyrs / Vecteezy</a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1379,3 +1379,33 @@ footer {
 .page-home .bio-lead a,
 .page-home .bio-lead a strong { color: #1a5f9e; }
 .page-home .bio-lead a { border-bottom: 1px solid #1a5f9e; }
+
+/* Reads page */
+.reads-tabs { display: flex; gap: 0.5rem; margin: 1.2rem 0 0.5rem; border-bottom: 1px solid var(--color-line); }
+.reads-tab { padding: 0.6rem 1.1rem; color: var(--color-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 500; }
+.reads-tab:hover { color: var(--color-accent); }
+.reads-tab.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+.reads-list { list-style: none; padding: 0; margin: 0; }
+.reads-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--color-line); }
+.reads-list .book-title { font-weight: 600; }
+.reads-list .book-author { color: var(--color-muted); margin-left: 0.5rem; }
+.reads-list .book-author::before { content: "— "; }
+.reads-panel[hidden] { display: none; }
+.reads-series { color: var(--color-muted); margin: 0.2rem 0 0.6rem; }
+.reads-chain { counter-reset: book; }
+.reads-chain li { counter-increment: book; }
+.chain-btn { all: unset; box-sizing: border-box; display: flex; align-items: baseline; width: 100%; cursor: pointer; font: inherit; color: inherit; }
+.chain-btn::before { content: counter(book) "."; color: var(--color-accent); font-weight: 600; margin-right: 0.8rem; }
+.chain-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.chain-arrow { margin-left: auto; color: var(--color-accent); animation: nudge 1.6s ease-in-out infinite; }
+.reads-chain li.opened .chain-arrow { display: none; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+.chain-btn { align-items: center; gap: 1rem; }
+.chain-btn::before { display: none; }
+.book-cover { width: 90px; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); flex: none; }
+.chain-text { display: flex; flex-direction: column; gap: 0.2rem; }
+.chain-text .book-author { margin-left: 0; }
+.chain-text .book-author::before { content: ""; }
+.chain-arrow { font-size: 1.4rem; }
+@media (max-width: 600px) { .book-cover { width: 64px; } }
+.reads-list li.plain { display: flex; align-items: center; gap: 1rem; }
