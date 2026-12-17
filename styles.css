@@ -1381,16 +1381,11 @@ footer {
 .page-home .bio-lead a { border-bottom: 1px solid #1a5f9e; }
 
 /* Reads page */
-.reads-tabs { display: flex; gap: 0.5rem; margin: 1.2rem 0 0.5rem; border-bottom: 1px solid var(--color-line); }
-.reads-tab { padding: 0.6rem 1.1rem; color: var(--color-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 500; }
-.reads-tab:hover { color: var(--color-accent); }
-.reads-tab.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 .reads-list { list-style: none; padding: 0; margin: 0; }
 .reads-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--color-line); }
 .reads-list .book-title { font-weight: 600; }
 .reads-list .book-author { color: var(--color-muted); margin-left: 0.5rem; }
 .reads-list .book-author::before { content: "— "; }
-.reads-panel[hidden] { display: none; }
 .reads-series { color: var(--color-muted); margin: 0.2rem 0 0.6rem; }
 .reads-chain { counter-reset: book; }
 .reads-chain li { counter-increment: book; }
@@ -1409,3 +1404,24 @@ footer {
 .chain-arrow { font-size: 1.4rem; }
 @media (max-width: 600px) { .book-cover { width: 64px; } }
 .reads-list li.plain { display: flex; align-items: center; gap: 1rem; }
+
+/* Reads tree */
+.tree { margin: 1.5rem 0 3rem; --tl: 2px solid var(--color-line); }
+.tree-root { width: max-content; margin: 0 auto; padding: 0.5rem 1.8rem; background: var(--color-accent); color: #fff; border-radius: 999px; font-family: var(--font-display); font-size: 1.6rem; position: relative; }
+.tree-root::after { content: ""; position: absolute; left: 50%; top: 100%; height: 1.5rem; border-left: var(--tl); }
+.tree-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; position: relative; }
+.tree-branches::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; border-top: var(--tl); }
+.tree-branch { position: relative; padding-top: 1.5rem; }
+.tree-branch::before { content: ""; position: absolute; top: 0; left: 50%; height: 1.5rem; border-left: var(--tl); }
+.page-pres main h2.tree-node { width: max-content; max-width: 100%; margin: 0 auto 0.8rem; padding: 0.4rem 1.2rem; border: 2px solid var(--color-accent); border-radius: 8px; background: var(--color-accent-light); font-size: 1.5rem; line-height: 1.2; text-align: center; }
+.tree-branch .reads-series { text-align: center; margin: 0; }
+.tree-branch .reads-list { margin: 0; padding: 0; border: 0; }
+.tree-branch .reads-list li { position: relative; width: min(100%, 380px); margin: 0 auto; padding: 1.4rem 0 0; border: 0; display: flex; align-items: center; gap: 1rem; }
+.tree-branch .reads-list li::before { content: ""; position: absolute; top: 0; left: 50%; height: 1.4rem; border-left: var(--tl); }
+.tree-branch .reads-list li .chain-btn { width: 100%; }
+@media (max-width: 760px) {
+  .tree-branches { grid-template-columns: 1fr; gap: 0; }
+  .tree-branches::before { display: none; }
+  .tree-branch { padding-bottom: 1.5rem; }
+}
+.tree-branch .reads-list li[hidden] { display: none; }

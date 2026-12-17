@@ -36,24 +36,21 @@
 
     <main>
         <div class="container">
-            <div class="reads-tabs" role="tablist">
-                <a href="#currently-reading" class="reads-tab" id="tab-current">Currently Reading</a>
-                <a href="#recent-reads" class="reads-tab" id="tab-recent">Recent Reads</a>
-            </div>
-
-            <section id="currently-reading" class="reads-panel">
-                <h2>Currently Reading</h2>
-                <p class="reads-series">Thomas Sowell &mdash; <em>Cultures</em> trilogy</p>
+            <div class="tree">
+                <div class="tree-root">Reads</div>
+                <div class="tree-branches">
+                    <section class="tree-branch" id="currently-reading">
+                        <h2 class="tree-node">Currently Reading</h2>
+                        <p class="reads-series">Thomas Sowell &mdash; <em>Cultures</em> trilogy</p>
                 <ol class="reads-list reads-chain" id="chain">
                     <li><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/race-and-culture.jpg" alt="Cover of Race and Culture: A World View by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Race and Culture: A World View</span> <span class="book-author">Thomas Sowell</span></span><span class="chain-arrow" aria-hidden="true">&darr;</span></button></li>
                     <li hidden><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/migrations-and-cultures.jpg" alt="Cover of Migrations and Cultures: A World View by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Migrations and Cultures: A World View</span> <span class="book-author">Thomas Sowell</span></span><span class="chain-arrow" aria-hidden="true">&darr;</span></button></li>
                     <li hidden><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/conquests-and-cultures.jpg" alt="Cover of Conquests and Cultures: An International History by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Conquests and Cultures: An International History</span> <span class="book-author">Thomas Sowell</span></span></button></li>
                 </ol>
-            </section>
-
-            <section id="recent-reads" class="reads-panel">
-                <h2>Recent Reads</h2>
-                <ul class="reads-list">
+                    </section>
+                    <section class="tree-branch" id="recent-reads">
+                        <h2 class="tree-node">Recent Reads</h2>
+                        <ul class="reads-list">
                     <li class="plain"><img class="book-cover" src="Images/books/poor-economics.jpg" alt="Cover of Poor Economics" loading="lazy"><span class="chain-text"><span class="book-title">Poor Economics</span> <span class="book-author">Abhijit V. Banerjee &amp; Esther Duflo</span></span></li>
                     <li class="plain"><img class="book-cover" src="Images/books/white-mans-burden.jpg" alt="Cover of The White Man's Burden" loading="lazy"><span class="chain-text"><span class="book-title">The White Man&rsquo;s Burden</span> <span class="book-author">William Easterly</span></span></li>
                     <li class="plain"><img class="book-cover" src="Images/books/capitalism-and-freedom.jpg" alt="Cover of Capitalism and Freedom" loading="lazy"><span class="chain-text"><span class="book-title">Capitalism and Freedom</span> <span class="book-author">Milton Friedman</span></span></li>
@@ -61,19 +58,13 @@
                     <li class="plain"><img class="book-cover" src="Images/books/why-nations-fail.jpg" alt="Cover of Why Nations Fail" loading="lazy"><span class="chain-text"><span class="book-title">Why Nations Fail</span> <span class="book-author">Daron Acemoglu &amp; James A. Robinson</span></span></li>
                     <li class="plain"><img class="book-cover" src="Images/books/demystifying-chinese-economy.jpg" alt="Cover of Demystifying the Chinese Economy" loading="lazy"><span class="chain-text"><span class="book-title">Demystifying the Chinese Economy</span> <span class="book-author">Justin Yifu Lin</span></span></li>
                 </ul>
-            </section>
+                    </section>
+                </div>
+            </div>
         </div>
     </main>
     <script>
     (function(){
-      function show(){
-        var h=location.hash==='#recent-reads'?'recent-reads':'currently-reading';
-        document.getElementById('currently-reading').hidden=h!=='currently-reading';
-        document.getElementById('recent-reads').hidden=h!=='recent-reads';
-        document.getElementById('tab-current').classList.toggle('active',h==='currently-reading');
-        document.getElementById('tab-recent').classList.toggle('active',h==='recent-reads');
-      }
-      window.addEventListener('hashchange',show);show();
       var items=document.querySelectorAll('#chain li');
       items.forEach(function(li,i){
         li.querySelector('button').addEventListener('click',function(){
