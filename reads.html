@@ -39,38 +39,79 @@
             <div class="tree">
                 <div class="tree-root">Reads</div>
                 <div class="tree-branches">
-                    <section class="tree-branch" id="currently-reading">
+                    <section class="tree-branch">
                         <h2 class="tree-node">Currently Reading</h2>
-                        <p class="reads-series">Thomas Sowell &mdash; <em>Cultures</em> trilogy</p>
-                <ol class="reads-list reads-chain" id="chain">
-                    <li><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/race-and-culture.jpg" alt="Cover of Race and Culture: A World View by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Race and Culture: A World View</span> <span class="book-author">Thomas Sowell</span></span><span class="chain-arrow" aria-hidden="true">&darr;</span></button></li>
-                    <li hidden><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/migrations-and-cultures.jpg" alt="Cover of Migrations and Cultures: A World View by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Migrations and Cultures: A World View</span> <span class="book-author">Thomas Sowell</span></span><span class="chain-arrow" aria-hidden="true">&darr;</span></button></li>
-                    <li hidden><button type="button" class="chain-btn"><img class="book-cover" src="Images/books/conquests-and-cultures.jpg" alt="Cover of Conquests and Cultures: An International History by Thomas Sowell" loading="lazy"><span class="chain-text"><span class="book-title">Conquests and Cultures: An International History</span> <span class="book-author">Thomas Sowell</span></span></button></li>
-                </ol>
+                        <ol class="shelf" id="shelf-current">
+                            <li class="book"><img class="book-cover" src="Images/books/race-and-culture.jpg" alt="Cover of Race and Culture: A World View" loading="lazy"><span class="book-text"><span class="book-title">Race and Culture: A World View</span><span class="book-author">Thomas Sowell</span></span></li>
+                            <li class="book"><img class="book-cover" src="Images/books/migrations-and-cultures.jpg" alt="Cover of Migrations and Cultures: A World View" loading="lazy"><span class="book-text"><span class="book-title">Migrations and Cultures: A World View</span><span class="book-author">Thomas Sowell</span></span></li>
+                            <li class="book"><img class="book-cover" src="Images/books/conquests-and-cultures.jpg" alt="Cover of Conquests and Cultures: An International History" loading="lazy"><span class="book-text"><span class="book-title">Conquests and Cultures: An International History</span><span class="book-author">Thomas Sowell</span></span></li>
+                        </ol>
+                        <button type="button" class="more" aria-label="Show next book" hidden></button>
                     </section>
-                    <section class="tree-branch" id="recent-reads">
+                    <section class="tree-branch">
                         <h2 class="tree-node">Recent Reads</h2>
-                        <ul class="reads-list">
-                    <li class="plain"><img class="book-cover" src="Images/books/poor-economics.jpg" alt="Cover of Poor Economics" loading="lazy"><span class="chain-text"><span class="book-title">Poor Economics</span> <span class="book-author">Abhijit V. Banerjee &amp; Esther Duflo</span></span></li>
-                    <li class="plain"><img class="book-cover" src="Images/books/white-mans-burden.jpg" alt="Cover of The White Man's Burden" loading="lazy"><span class="chain-text"><span class="book-title">The White Man&rsquo;s Burden</span> <span class="book-author">William Easterly</span></span></li>
-                    <li class="plain"><img class="book-cover" src="Images/books/capitalism-and-freedom.jpg" alt="Cover of Capitalism and Freedom" loading="lazy"><span class="chain-text"><span class="book-title">Capitalism and Freedom</span> <span class="book-author">Milton Friedman</span></span></li>
-                    <li class="plain"><img class="book-cover" src="Images/books/people-power-and-profits.jpg" alt="Cover of People, Power, and Profits" loading="lazy"><span class="chain-text"><span class="book-title">People, Power, and Profits</span> <span class="book-author">Joseph E. Stiglitz</span></span></li>
-                    <li class="plain"><img class="book-cover" src="Images/books/why-nations-fail.jpg" alt="Cover of Why Nations Fail" loading="lazy"><span class="chain-text"><span class="book-title">Why Nations Fail</span> <span class="book-author">Daron Acemoglu &amp; James A. Robinson</span></span></li>
-                    <li class="plain"><img class="book-cover" src="Images/books/demystifying-chinese-economy.jpg" alt="Cover of Demystifying the Chinese Economy" loading="lazy"><span class="chain-text"><span class="book-title">Demystifying the Chinese Economy</span> <span class="book-author">Justin Yifu Lin</span></span></li>
-                </ul>
+                        <ol class="shelf" id="shelf-recent">
+                            <li class="book"><img class="book-cover" src="Images/books/poor-economics.jpg" alt="Cover of Poor Economics" loading="lazy"><span class="book-text"><span class="book-title">Poor Economics</span><span class="book-author">Abhijit V. Banerjee &amp; Esther Duflo</span></span></li>
+                            <li class="book"><img class="book-cover" src="Images/books/white-mans-burden.jpg" alt="Cover of The White Man&rsquo;s Burden" loading="lazy"><span class="book-text"><span class="book-title">The White Man&rsquo;s Burden</span><span class="book-author">William Easterly</span></span></li>
+                            <li class="book"><img class="book-cover" src="Images/books/capitalism-and-freedom.jpg" alt="Cover of Capitalism and Freedom" loading="lazy"><span class="book-text"><span class="book-title">Capitalism and Freedom</span><span class="book-author">Milton Friedman</span></span></li>
+                            <li class="book"><img class="book-cover" src="Images/books/people-power-and-profits.jpg" alt="Cover of People, Power, and Profits" loading="lazy"><span class="book-text"><span class="book-title">People, Power, and Profits</span><span class="book-author">Joseph E. Stiglitz</span></span></li>
+                            <li class="book"><img class="book-cover" src="Images/books/why-nations-fail.jpg" alt="Cover of Why Nations Fail" loading="lazy"><span class="book-text"><span class="book-title">Why Nations Fail</span><span class="book-author">Daron Acemoglu &amp; James A. Robinson</span></span></li>
+                            <li class="book"><img class="book-cover" src="Images/books/demystifying-chinese-economy.jpg" alt="Cover of Demystifying the Chinese Economy" loading="lazy"><span class="book-text"><span class="book-title">Demystifying the Chinese Economy</span><span class="book-author">Justin Yifu Lin</span></span></li>
+                        </ol>
+                        <button type="button" class="more" aria-label="Show next book" hidden></button>
                     </section>
                 </div>
             </div>
+
+            <details class="archive" id="archive" hidden>
+                <summary>Archive <span class="archive-count"></span></summary>
+                <ul class="archive-list" id="archive-list"></ul>
+            </details>
         </div>
     </main>
     <script>
-    (function(){
-      var items=document.querySelectorAll('#chain li');
-      items.forEach(function(li,i){
-        li.querySelector('button').addEventListener('click',function(){
-          if(items[i+1]){items[i+1].hidden=false;li.classList.add('opened');}
-        });
+    /* Shelves list books newest first, MAX per branch. Overflow cascades:
+       Currently Reading -> top of Recent Reads -> Archive.
+       One book shows at first; the arrow reveals one more per click. */
+    (function () {
+      var MAX = 4;
+      var current = document.getElementById('shelf-current');
+      var recent = document.getElementById('shelf-recent');
+      var archive = document.getElementById('archive');
+      var archiveList = document.getElementById('archive-list');
+
+      Array.prototype.slice.call(current.children, MAX).reverse().forEach(function (li) {
+        recent.insertBefore(li, recent.firstChild);
       });
+
+      [current, recent].forEach(function (shelf) {
+        var books = Array.prototype.slice.call(shelf.children);
+        var more = shelf.parentNode.querySelector('.more');
+
+        books.slice(MAX).forEach(function (li) { archiveList.appendChild(li); });
+        var shown = books.slice(0, MAX);
+        shown.slice(1).forEach(function (li) { li.hidden = true; });
+        var next = 1;
+
+        function update() {
+          var left = shown.length - next;
+          more.hidden = left <= 0;
+          more.setAttribute('aria-label', 'Show next book (' + left + ' more)');
+        }
+        more.addEventListener('click', function () {
+          shown[next].hidden = false;
+          shown[next].classList.add('revealed');
+          next += 1;
+          update();
+        });
+        update();
+      });
+
+      var n = archiveList.children.length;
+      if (n) {
+        archive.hidden = false;
+        archive.querySelector('.archive-count').textContent = '(' + n + ')';
+      }
     })();
     </script>
 
