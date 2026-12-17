@@ -65,13 +65,19 @@
 
             <details class="archive" id="archive" hidden>
                 <summary>Archive <span class="archive-count"></span></summary>
-                <ul class="archive-list" id="archive-list"></ul>
+                <ul class="archive-list" id="archive-list">
+                    <li>A Promised Land (Barack Obama)</li>
+                    <li>The Audacity of Hope (Barack Obama)</li>
+                    <li>Sapiens (Yuval Noah Harari)</li>
+                    <li>Homo Deus (Yuval Noah Harari)</li>
+                    <li>21 Lessons for the 21st Century (Yuval Noah Harari)</li>
+                </ul>
             </details>
         </div>
     </main>
     <script>
     /* Shelves list books newest first, MAX per branch. Overflow cascades:
-       Currently Reading -> top of Recent Reads -> Archive.
+       Currently Reading -> top of Recent Reads -> Archive (text only: Title (Author)).
        One book shows at first; the arrow reveals one more per click. */
     (function () {
       var MAX = 4;
@@ -88,7 +94,14 @@
         var books = Array.prototype.slice.call(shelf.children);
         var more = shelf.parentNode.querySelector('.more');
 
-        books.slice(MAX).forEach(function (li) { archiveList.appendChild(li); });
+        books.slice(MAX).reverse().forEach(function (li) {
+          var t = li.querySelector('.book-title').textContent;
+          var a = li.querySelector('.book-author').textContent;
+          li.remove();
+          var item = document.createElement('li');
+          item.textContent = t + ' (' + a + ')';
+          archiveList.insertBefore(item, archiveList.firstChild);
+        });
         var shown = books.slice(0, MAX);
         shown.slice(1).forEach(function (li) { li.hidden = true; });
         var next = 1;

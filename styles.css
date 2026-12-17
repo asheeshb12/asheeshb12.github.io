@@ -1416,14 +1416,13 @@ footer {
 .archive[hidden] { display: none; }
 .archive summary { cursor: pointer; width: max-content; margin: 0 auto; font-family: var(--font-display); font-size: 1.4rem; color: var(--color-accent); }
 .archive-count { color: var(--color-muted); font-size: 1rem; font-family: var(--font-body); }
-.archive-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
-.archive-list .book { display: flex; align-items: center; gap: 0.8rem; }
-.archive-list .book-cover { width: 48px; }
+.archive-list { list-style: none; margin: 1.2rem 0 0; padding: 0; line-height: 1.8; text-align: center; }
+.archive-list li { display: inline; }
+.archive-list li:not(:last-child)::after { content: ","; }
 
 @media (max-width: 760px) {
   .tree-branches { grid-template-columns: 1fr; gap: 0; }
   .tree-branches::before { display: none; }
   .tree-branch { padding-bottom: 1.5rem; }
   .book-cover { width: 72px; }
-  .archive-list { grid-template-columns: 1fr; }
 }
