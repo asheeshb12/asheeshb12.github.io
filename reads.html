@@ -42,21 +42,21 @@
                     <section class="tree-branch">
                         <h2 class="tree-node">Currently Reading</h2>
                         <ol class="shelf" id="shelf-current">
-                            <li class="book"><img class="book-cover" src="Images/books/race-and-culture.jpg" alt="Cover of Race and Culture: A World View" loading="lazy"><span class="book-text"><span class="book-title">Race and Culture: A World View</span><span class="book-author">Thomas Sowell</span></span></li>
-                            <li class="book"><img class="book-cover" src="Images/books/migrations-and-cultures.jpg" alt="Cover of Migrations and Cultures: A World View" loading="lazy"><span class="book-text"><span class="book-title">Migrations and Cultures: A World View</span><span class="book-author">Thomas Sowell</span></span></li>
-                            <li class="book"><img class="book-cover" src="Images/books/conquests-and-cultures.jpg" alt="Cover of Conquests and Cultures: An International History" loading="lazy"><span class="book-text"><span class="book-title">Conquests and Cultures: An International History</span><span class="book-author">Thomas Sowell</span></span></li>
+                            <li class="book" data-title="Race and Culture: A World View" data-author="Thomas Sowell"><img class="book-cover" src="Images/books/race-and-culture.jpg" alt="Cover of Race and Culture: A World View" loading="lazy"></li>
+                            <li class="book" data-title="Migrations and Cultures: A World View" data-author="Thomas Sowell"><img class="book-cover" src="Images/books/migrations-and-cultures.jpg" alt="Cover of Migrations and Cultures: A World View" loading="lazy"></li>
+                            <li class="book" data-title="Conquests and Cultures: An International History" data-author="Thomas Sowell"><img class="book-cover" src="Images/books/conquests-and-cultures.jpg" alt="Cover of Conquests and Cultures: An International History" loading="lazy"></li>
                         </ol>
                         <button type="button" class="more" aria-label="Show next book" hidden></button>
                     </section>
                     <section class="tree-branch">
                         <h2 class="tree-node">Recent Reads</h2>
                         <ol class="shelf" id="shelf-recent">
-                            <li class="book"><img class="book-cover" src="Images/books/poor-economics.jpg" alt="Cover of Poor Economics" loading="lazy"><span class="book-text"><span class="book-title">Poor Economics</span><span class="book-author">Abhijit V. Banerjee &amp; Esther Duflo</span></span></li>
-                            <li class="book"><img class="book-cover" src="Images/books/white-mans-burden.jpg" alt="Cover of The White Man&rsquo;s Burden" loading="lazy"><span class="book-text"><span class="book-title">The White Man&rsquo;s Burden</span><span class="book-author">William Easterly</span></span></li>
-                            <li class="book"><img class="book-cover" src="Images/books/capitalism-and-freedom.jpg" alt="Cover of Capitalism and Freedom" loading="lazy"><span class="book-text"><span class="book-title">Capitalism and Freedom</span><span class="book-author">Milton Friedman</span></span></li>
-                            <li class="book"><img class="book-cover" src="Images/books/people-power-and-profits.jpg" alt="Cover of People, Power, and Profits" loading="lazy"><span class="book-text"><span class="book-title">People, Power, and Profits</span><span class="book-author">Joseph E. Stiglitz</span></span></li>
-                            <li class="book"><img class="book-cover" src="Images/books/why-nations-fail.jpg" alt="Cover of Why Nations Fail" loading="lazy"><span class="book-text"><span class="book-title">Why Nations Fail</span><span class="book-author">Daron Acemoglu &amp; James A. Robinson</span></span></li>
-                            <li class="book"><img class="book-cover" src="Images/books/demystifying-chinese-economy.jpg" alt="Cover of Demystifying the Chinese Economy" loading="lazy"><span class="book-text"><span class="book-title">Demystifying the Chinese Economy</span><span class="book-author">Justin Yifu Lin</span></span></li>
+                            <li class="book" data-title="Poor Economics" data-author="Abhijit V. Banerjee &amp; Esther Duflo"><img class="book-cover" src="Images/books/poor-economics.jpg" alt="Cover of Poor Economics" loading="lazy"></li>
+                            <li class="book" data-title="The White Man&rsquo;s Burden" data-author="William Easterly"><img class="book-cover" src="Images/books/white-mans-burden.jpg" alt="Cover of The White Man&rsquo;s Burden" loading="lazy"></li>
+                            <li class="book" data-title="Capitalism and Freedom" data-author="Milton Friedman"><img class="book-cover" src="Images/books/capitalism-and-freedom.jpg" alt="Cover of Capitalism and Freedom" loading="lazy"></li>
+                            <li class="book" data-title="People, Power, and Profits" data-author="Joseph E. Stiglitz"><img class="book-cover" src="Images/books/people-power-and-profits.jpg" alt="Cover of People, Power, and Profits" loading="lazy"></li>
+                            <li class="book" data-title="Why Nations Fail" data-author="Daron Acemoglu &amp; James A. Robinson"><img class="book-cover" src="Images/books/why-nations-fail.jpg" alt="Cover of Why Nations Fail" loading="lazy"></li>
+                            <li class="book" data-title="Demystifying the Chinese Economy" data-author="Justin Yifu Lin"><img class="book-cover" src="Images/books/demystifying-chinese-economy.jpg" alt="Cover of Demystifying the Chinese Economy" loading="lazy"></li>
                         </ol>
                         <button type="button" class="more" aria-label="Show next book" hidden></button>
                     </section>
@@ -95,8 +95,8 @@
         var more = shelf.parentNode.querySelector('.more');
 
         books.slice(MAX).reverse().forEach(function (li) {
-          var t = li.querySelector('.book-title').textContent;
-          var a = li.querySelector('.book-author').textContent;
+          var t = li.dataset.title;
+          var a = li.dataset.author;
           li.remove();
           var item = document.createElement('li');
           item.textContent = t + ' (' + a + ')';
